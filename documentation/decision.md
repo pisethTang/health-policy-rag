@@ -1,0 +1,22 @@
+# Decisions
+
+## 1. Store policy page URLs, not direct PDF URLs
+- **Decision:** `sources.csv` holds each policy's web page; `download.py` finds the PDF link on it.
+- **Why:** Direct PDF URLs only work with a changing `?MOD=...&CACHEID=...` code. Without it, some return 404.
+- **Considered:** Copying full PDF URLs by hand (fragile, breaks when SA Health updates a file).
+
+## 2. Don't commit PDFs to the repo
+- **Decision:** PDFs are downloaded by script and listed in `.gitignore`.
+- **Why:** Keeps the repo small; anyone can re-download with one command.
+
+## 3. Remove headers, footers and contents lines during extraction
+- **Decision:** `extract.py` drops "OFFICIAL" labels, "Page X of Y" lines, 2012 footers and contents lines.
+- **Why:** Headers repeat on every page and pollute chunks. Contents lines duplicate headings, which breaks heading detection and wastes search results.
+
+## 4. Cite the PDF page number, not the printed page number
+- **Decision:** Citations use the page number from the PDF file.
+- **Why:** In 2012 documents the printed number differs (PDF page 3 says "Page 2 of 16"). The PDF page is where a reader lands when they open the file.
+
+## 5. Compare 3 chunking strategies, plus a full-document baseline
+- **Decision:** Fixed-size, recursive and heading-aware chunks, plus sending whole documents with no retrieval.
+- **Why:** To measure which works best on this data, not assume it.
