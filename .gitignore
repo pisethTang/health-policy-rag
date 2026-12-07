@@ -1,0 +1,11 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Secrets (API keys go here later, never commit them)
+.env
+
+# Downloaded documents (re-created by the download script)
+data/raw/
+data/processed/
