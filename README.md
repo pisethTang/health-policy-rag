@@ -1,1 +1,7 @@
-Unofficial RAG assistant over public SA Health policy directives. Hybrid search, citations, LLM-as-judge evaluation, R statistics, responsible AI guardrails, MLflow tracing, tool-calling agent and MCP server. Azure OpenAI, FastAPI, Docker.
+# health-policy-rag
+
+> **Unofficial project.** Not affiliated with or endorsed by SA Health or the Government of South Australia.
+
+## Data source and licence
+
+Policy documents are © Government of South Australia, sourced from sahealth.sa.gov.au and licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Documents are split into passages for search; their content is not altered.
