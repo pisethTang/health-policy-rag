@@ -1,0 +1,1 @@
+Unofficial RAG assistant over public SA Health policy directives. Hybrid search, citations, LLM-as-judge evaluation, R statistics, responsible AI guardrails, MLflow tracing, tool-calling agent and MCP server. Azure OpenAI, FastAPI, Docker.
