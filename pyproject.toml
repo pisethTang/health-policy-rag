@@ -5,6 +5,7 @@ description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
+    "langchain-text-splitters>=1.2.0",
     "pypdf>=7.3.0",
     "requests>=2.34.2",
 ]
