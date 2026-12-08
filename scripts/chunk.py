@@ -21,8 +21,8 @@ OVERLAP = 150         # characters shared between neighbouring chunks
 MIN_CHARS = 50        # chunks shorter than this are dropped
 
 NUMBERED_HEADING = re.compile(r"(\d{1,2})\.\s+([A-Z].{0,80})")
-APPENDIX_HEADING = re.compile(r"Appendix \d+:.{0,80}")
-
+# APPENDIX_HEADING = re.compile(r"Appendix \d+:.{0,80}")
+APPENDIX_HEADING = re.compile(r"(?:Appendix|Mandatory Instruction) (\d+):?\s.{0,90}")
 
 # ---------------------------------------------------------------------------
 # Step 1: rebuild each document from its pages, remembering where pages start
@@ -110,30 +110,49 @@ def chunk_recursive(doc: dict) -> list[dict]:
 # Strategy 3: heading-aware. Cut at section headings first, so a chunk never
 # mixes two sections. Long sections are then split with the recursive splitter.
 # ---------------------------------------------------------------------------
-def find_headings(text: str) -> list[tuple[int, str]]:
+def find_headings(doc: dict) -> list[tuple[int, str]]:
     """Return (character position, heading text) for every real heading.
 
-    A numbered line counts only if its number is exactly one more than the
-    previous heading's number. This skips lists that restart at "1.".
+    Numbered headings ("8. Definitions") count only if their number is exactly
+    one more than the previous one. This skips lists that restart at "1.".
+
+    Appendix headings ("Appendix 2: ...", "Mandatory Instruction 3: ...") count
+    only if they:
+      - come on a later page than the "N. Appendices" heading
+        (skips mentions in the body text and the list under "Appendices"), and
+      - are numbered one more than the previous appendix
+        (skips cross-references such as "see Mandatory Instruction 4").
     """
     headings = []
     expected = 1
+    expected_appendix = 1
+    appendices_page = None   # page of the "N. Appendices" heading, once found
     position = 0
-    for line in text.split("\n"):
+    for line in doc["text"].split("\n"):
         stripped = line.strip()
-        match = NUMBERED_HEADING.fullmatch(stripped)
-        if match and int(match.group(1)) == expected:
+        numbered = NUMBERED_HEADING.fullmatch(stripped)
+        appendix = APPENDIX_HEADING.fullmatch(stripped)
+
+        if numbered and int(numbered.group(1)) == expected:
             headings.append((position, stripped))
             expected += 1
-        elif APPENDIX_HEADING.fullmatch(stripped):
+            if "appendices" in stripped.lower():
+                appendices_page = page_at(doc, position)
+
+        elif (appendix
+              and appendices_page is not None
+              and page_at(doc, position) > appendices_page
+              and int(appendix.group(1)) == expected_appendix):
             headings.append((position, stripped))
+            expected_appendix += 1
+
         position += len(line) + 1   # +1 for the "\n" removed by split
     return headings
 
 
 def chunk_heading(doc: dict) -> list[dict]:
     text = doc["text"]
-    headings = find_headings(text)
+    headings = find_headings(doc)
 
     # Section boundaries: start of document, every heading, end of document
     starts = [0] + [pos for pos, _ in headings]
@@ -182,7 +201,7 @@ def main() -> None:
     print("\nHeadings found (heading-aware strategy):")
     for doc in docs:
         print(f"\n{doc['doc_id']}")
-        for pos, heading in find_headings(doc["text"]):
+        for pos, heading in find_headings(doc):
             print(f"  p{page_at(doc, pos):<3d} {heading}")
 
 
