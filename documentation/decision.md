@@ -20,3 +20,8 @@
 ## 5. Compare 3 chunking strategies, plus a full-document baseline
 - **Decision:** Fixed-size, recursive and heading-aware chunks, plus sending whole documents with no retrieval.
 - **Why:** To measure which works best on this data, not assume it.
+
+## 6. Use Global Standard deployments
+- **Decision:** Models are deployed as Global Standard (pay per use).
+- **Why:** Highest rate limits and available on the free trial.
+- **Trade-off:** Requests may be processed outside Australia. Acceptable here because all documents are public. A real deployment with patient data would need an Australia-only (data zone or regional) deployment.

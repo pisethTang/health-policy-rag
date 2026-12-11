@@ -4,17 +4,24 @@
 
 Compare 3 **chunking** strategies (ways of splitting documents into passages):
 
-- [ ] Fixed-size
-- [ ] Recursive
-- [ ] Heading-aware
+- [x] Fixed-size
+- [x] Recursive
+- [x] Heading-aware
 
-## 2. Retrieval
+<!-- ## 2. Retrieval
 
 Azure AI Search with:
 
 - [ ] **Hybrid search** (keyword and meaning-based search combined)
 - [ ] **Reranking** (a second model re-orders results by relevance)
-- [ ] Metadata filters (policy, date, category)
+- [ ] Metadata filters (policy, date, category) -->
+
+## 2. Retrieval
+- [x] Provision Azure: Foundry project (embedding + chat deployments), AI Search (Free, Australia East)
+- [ ] Embed chunks and build the index
+- [ ] Hybrid search
+- [ ] Reranking
+- [ ] Metadata filters
 
 ## 3. Generation
 
