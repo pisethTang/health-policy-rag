@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1720" height="1490" viewBox="0 0 1720 1490" font-family="Helvetica, Arial, sans-serif">
+<title>health-policy-rag: C4 container diagram</title>
+<rect width="1720" height="1490" fill="#ffffff"/>
+<rect x="400.0" y="380.0" width="830.0" height="880.0" rx="0" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="30.0" y="57.3" font-size="28" font-weight="bold" text-anchor="start" fill="#1e1e1e">health-policy-rag: C4 container diagram</text>
+<text x="30.0" y="87.6" font-size="16" text-anchor="start" fill="#495057">Status as of 12 Dec 2026</text>
+<rect x="685.0" y="190.0" width="260.0" height="100.0" rx="10" fill="#ffffff" stroke="#1e1e1e" stroke-width="2"/>
+<ellipse cx="815.0" cy="166.0" rx="28.0" ry="28.0" fill="#ffffff" stroke="#1e1e1e" stroke-width="2"/>
+<text x="815.0" y="223.8" font-size="18" font-weight="bold" text-anchor="middle" fill="#1e1e1e">SA Health staff</text>
+<text x="815.0" y="247.7" font-size="13" text-anchor="middle" fill="#495057">[Person]</text>
+<text x="815.0" y="263.9" font-size="13" text-anchor="middle" fill="#495057">Asks questions about the policies</text>
+<rect x="680.0" y="440.0" width="270.0" height="100.0" rx="10" fill="#e9ecef" stroke="#868e96" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="815.0" y="473.8" font-size="18" font-weight="bold" text-anchor="middle" fill="#1e1e1e">Streamlit UI</text>
+<text x="815.0" y="497.7" font-size="13" text-anchor="middle" fill="#495057">[Python, Streamlit]</text>
+<text x="815.0" y="513.9" font-size="13" text-anchor="middle" fill="#495057">Chat page for asking questions</text>
+<rect x="680.0" y="650.0" width="270.0" height="100.0" rx="10" fill="#e9ecef" stroke="#868e96" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="815.0" y="683.8" font-size="18" font-weight="bold" text-anchor="middle" fill="#1e1e1e">API</text>
+<text x="815.0" y="707.7" font-size="13" text-anchor="middle" fill="#495057">[Python, FastAPI]</text>
+<text x="815.0" y="723.9" font-size="13" text-anchor="middle" fill="#495057">Guardrails, retrieval, answer building</text>
+<rect x="680.0" y="860.0" width="270.0" height="100.0" rx="10" fill="#e9ecef" stroke="#868e96" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="815.0" y="893.8" font-size="18" font-weight="bold" text-anchor="middle" fill="#1e1e1e">Evaluation</text>
+<text x="815.0" y="917.7" font-size="13" text-anchor="middle" fill="#495057">[Python, R/Quarto]</text>
+<text x="815.0" y="933.9" font-size="13" text-anchor="middle" fill="#495057">Measures retrieval and answer quality</text>
+<rect x="680.0" y="1070.0" width="270.0" height="100.0" rx="10" fill="#ffec99" stroke="#e67700" stroke-width="2"/>
+<text x="815.0" y="1103.8" font-size="18" font-weight="bold" text-anchor="middle" fill="#1e1e1e">Ingestion pipeline</text>
+<text x="815.0" y="1127.7" font-size="13" text-anchor="middle" fill="#495057">[Python scripts]</text>
+<text x="815.0" y="1143.9" font-size="13" text-anchor="middle" fill="#495057">Download, extract, chunk, index</text>
+<rect x="50.0" y="650.0" width="260.0" height="100.0" rx="0" fill="#b2f2bb" stroke="#2b8a3e" stroke-width="2"/>
+<text x="180.0" y="683.8" font-size="18" font-weight="bold" text-anchor="middle" fill="#1e1e1e">Azure AI Search</text>
+<text x="180.0" y="707.7" font-size="13" text-anchor="middle" fill="#495057">[Free tier, index policy-chunks]</text>
+<text x="180.0" y="723.9" font-size="13" text-anchor="middle" fill="#495057">Hybrid search over chunks</text>
+<rect x="1320.0" y="650.0" width="370.0" height="100.0" rx="0" fill="#b2f2bb" stroke="#2b8a3e" stroke-width="2"/>
+<text x="1505.0" y="683.8" font-size="18" font-weight="bold" text-anchor="middle" fill="#1e1e1e">Azure OpenAI via Microsoft Foundry</text>
+<text x="1505.0" y="707.7" font-size="13" text-anchor="middle" fill="#495057">[text-embedding-3-small, gpt-4.1-mini]</text>
+<text x="1505.0" y="723.9" font-size="13" text-anchor="middle" fill="#495057">Embeddings and answers</text>
+<rect x="1320.0" y="440.0" width="370.0" height="100.0" rx="0" fill="#e9ecef" stroke="#868e96" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="1505.0" y="473.8" font-size="18" font-weight="bold" text-anchor="middle" fill="#1e1e1e">MLflow</text>
+<text x="1505.0" y="497.7" font-size="13" text-anchor="middle" fill="#495057">[tracking]</text>
+<text x="1505.0" y="513.9" font-size="13" text-anchor="middle" fill="#495057">Traces: quality, cost, latency</text>
+<rect x="685.0" y="1360.0" width="260.0" height="100.0" rx="0" fill="#b2f2bb" stroke="#2b8a3e" stroke-width="2"/>
+<text x="815.0" y="1393.8" font-size="18" font-weight="bold" text-anchor="middle" fill="#1e1e1e">SA Health website</text>
+<text x="815.0" y="1417.7" font-size="13" text-anchor="middle" fill="#495057">[HTTPS]</text>
+<text x="815.0" y="1433.9" font-size="13" text-anchor="middle" fill="#495057">Public policy PDFs</text>
+<text x="420.0" y="1219.6" font-size="16" font-weight="bold" text-anchor="start" fill="#1e1e1e">health-policy-rag</text>
+<text x="420.0" y="1240.7" font-size="13" text-anchor="start" fill="#495057">[Software System]</text>
+<rect x="1062.4" y="110.0" width="627.6" height="246.0" rx="10" fill="none" stroke="#1e1e1e" stroke-width="1"/>
+<text x="1082.4" y="145.6" font-size="16" font-weight="bold" text-anchor="start" fill="#1e1e1e">Key</text>
+<text x="1414.6" y="142.7" font-size="13" text-anchor="start" fill="#495057">Status (all three diagrams)</text>
+<ellipse cx="1104.4" cy="169.0" rx="7.0" ry="7.0" fill="none" stroke="#1e1e1e" stroke-width="1"/>
+<rect x="1088.4" y="174.0" width="32.0" height="18.0" rx="10" fill="none" stroke="#1e1e1e" stroke-width="1"/>
+<text x="1138.4" y="183.6" font-size="13" text-anchor="start" fill="#1e1e1e">Person: someone who uses the system</text>
+<rect x="1082.4" y="202.0" width="44.0" height="26.0" rx="10" fill="#ffffff" stroke="#1e1e1e" stroke-width="1"/>
+<text x="1138.4" y="219.6" font-size="13" text-anchor="start" fill="#1e1e1e">Container: an app or scripts we build</text>
+<rect x="1082.4" y="238.0" width="44.0" height="26.0" rx="0" fill="#ffffff" stroke="#1e1e1e" stroke-width="1"/>
+<text x="1138.4" y="255.6" font-size="13" text-anchor="start" fill="#1e1e1e">External system: run by someone else</text>
+<rect x="1082.4" y="274.0" width="44.0" height="26.0" rx="0" fill="none" stroke="#1e1e1e" stroke-width="1" stroke-dasharray="8 6"/>
+<text x="1138.4" y="291.6" font-size="13" text-anchor="start" fill="#1e1e1e">System boundary: what this project owns</text>
+<text x="1138.4" y="327.6" font-size="13" text-anchor="start" fill="#1e1e1e">Arrow: what it does [how]</text>
+<rect x="1414.6" y="166.0" width="44.0" height="26.0" rx="10" fill="#b2f2bb" stroke="#2b8a3e" stroke-width="2"/>
+<text x="1470.6" y="183.6" font-size="13" text-anchor="start" fill="#1e1e1e">BUILT: exists and works</text>
+<rect x="1414.6" y="202.0" width="44.0" height="26.0" rx="10" fill="#ffec99" stroke="#e67700" stroke-width="2"/>
+<text x="1470.6" y="219.6" font-size="13" text-anchor="start" fill="#1e1e1e">PROVISIONED or IN PROGRESS</text>
+<rect x="1414.6" y="238.0" width="44.0" height="26.0" rx="10" fill="#e9ecef" stroke="#868e96" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="1470.6" y="255.6" font-size="13" text-anchor="start" fill="#1e1e1e">PLANNED: not built yet</text>
+<polyline points="1082.4,323.0 1126.4,323.0" fill="none" stroke="#1e1e1e" stroke-width="2"/>
+<polygon points="1115.6,317.8 1126.4,323.0 1115.6,328.2" fill="#1e1e1e"/>
+<polyline points="815.0,298.0 815.0,335.0 815.0,432.0" fill="none" stroke="#1e1e1e" stroke-width="2"/>
+<polygon points="820.2,421.2 815.0,432.0 809.8,421.2" fill="#1e1e1e"/>
+<rect x="770.5" y="316.8" width="88.9" height="36.5" fill="#ffffff"/>
+<text x="815.0" y="331.4" font-size="13" text-anchor="middle" fill="#1e1e1e">Asks question</text>
+<text x="815.0" y="347.7" font-size="13" text-anchor="middle" fill="#1e1e1e">[HTTPS]</text>
+<polyline points="815.0,548.0 815.0,642.0" fill="none" stroke="#1e1e1e" stroke-width="2"/>
+<polygon points="820.2,631.2 815.0,642.0 809.8,631.2" fill="#1e1e1e"/>
+<rect x="766.2" y="576.8" width="97.6" height="36.5" fill="#ffffff"/>
+<text x="815.0" y="591.4" font-size="13" text-anchor="middle" fill="#1e1e1e">Sends question</text>
+<text x="815.0" y="607.7" font-size="13" text-anchor="middle" fill="#1e1e1e">[HTTPS/JSON]</text>
+<polyline points="672.0,700.0 540.0,700.0 318.0,700.0" fill="none" stroke="#1e1e1e" stroke-width="2"/>
+<polygon points="328.8,705.2 318.0,700.0 328.8,694.8" fill="#1e1e1e"/>
+<rect x="495.9" y="681.8" width="88.2" height="36.5" fill="#ffffff"/>
+<text x="540.0" y="696.4" font-size="13" text-anchor="middle" fill="#1e1e1e">Hybrid search</text>
+<text x="540.0" y="712.7" font-size="13" text-anchor="middle" fill="#1e1e1e">[HTTPS]</text>
+<polyline points="958.0,700.0 1090.0,700.0 1312.0,700.0" fill="none" stroke="#1e1e1e" stroke-width="2"/>
+<polygon points="1301.2,694.8 1312.0,700.0 1301.2,705.2" fill="#1e1e1e"/>
+<rect x="997.1" y="681.8" width="185.8" height="36.5" fill="#ffffff"/>
+<text x="1090.0" y="696.4" font-size="13" text-anchor="middle" fill="#1e1e1e">Embeds question, gets answer</text>
+<text x="1090.0" y="712.7" font-size="13" text-anchor="middle" fill="#1e1e1e">[HTTPS]</text>
+<polyline points="958.0,670.0 1090.0,610.3 1312.0,510.0" fill="none" stroke="#1e1e1e" stroke-width="2"/>
+<polygon points="1300.0,509.7 1312.0,510.0 1304.3,519.2" fill="#1e1e1e"/>
+<rect x="1052.4" y="600.2" width="75.2" height="20.2" fill="#ffffff"/>
+<text x="1090.0" y="614.9" font-size="13" text-anchor="middle" fill="#1e1e1e">Logs traces</text>
+<polyline points="815.0,852.0 815.0,758.0" fill="none" stroke="#1e1e1e" stroke-width="2"/>
+<polygon points="809.8,768.8 815.0,758.0 820.2,768.8" fill="#1e1e1e"/>
+<rect x="753.9" y="786.8" width="122.2" height="36.5" fill="#ffffff"/>
+<text x="815.0" y="801.4" font-size="13" text-anchor="middle" fill="#1e1e1e">Runs test questions</text>
+<text x="815.0" y="817.7" font-size="13" text-anchor="middle" fill="#1e1e1e">[HTTPS/JSON]</text>
+<polyline points="958.0,910.0 1024.0,910.0 1090.0,910.0 1455.0,910.0 1455.0,758.0" fill="none" stroke="#1e1e1e" stroke-width="2"/>
+<polygon points="1449.8,768.8 1455.0,758.0 1460.2,768.8" fill="#1e1e1e"/>
+<rect x="1012.3" y="891.8" width="155.4" height="36.5" fill="#ffffff"/>
+<text x="1090.0" y="906.4" font-size="13" text-anchor="middle" fill="#1e1e1e">Full-doc baseline, judging</text>
+<text x="1090.0" y="922.7" font-size="13" text-anchor="middle" fill="#1e1e1e">[HTTPS]</text>
+<polyline points="958.0,1120.0 1024.0,1120.0 1090.0,1120.0 1555.0,1120.0 1555.0,758.0" fill="none" stroke="#1e1e1e" stroke-width="2"/>
+<polygon points="1549.8,768.8 1555.0,758.0 1560.2,768.8" fill="#1e1e1e"/>
+<rect x="1039.8" y="1101.8" width="100.5" height="36.5" fill="#ffffff"/>
+<text x="1090.0" y="1116.4" font-size="13" text-anchor="middle" fill="#1e1e1e">Embeds chunks</text>
+<text x="1090.0" y="1132.7" font-size="13" text-anchor="middle" fill="#1e1e1e">[HTTPS]</text>
+<polyline points="672.0,1120.0 606.0,1120.0 540.0,1120.0 180.0,1120.0 180.0,758.0" fill="none" stroke="#1e1e1e" stroke-width="2"/>
+<polygon points="174.8,768.8 180.0,758.0 185.2,768.8" fill="#1e1e1e"/>
+<rect x="446.9" y="1101.8" width="186.1" height="36.5" fill="#ffffff"/>
+<text x="540.0" y="1116.4" font-size="13" text-anchor="middle" fill="#1e1e1e">Uploads chunks + embeddings</text>
+<text x="540.0" y="1132.7" font-size="13" text-anchor="middle" fill="#1e1e1e">[HTTPS]</text>
+<polyline points="815.0,1178.0 815.0,1310.0 815.0,1352.0" fill="none" stroke="#1e1e1e" stroke-width="2"/>
+<polygon points="820.2,1341.2 815.0,1352.0 809.8,1341.2" fill="#1e1e1e"/>
+<rect x="760.8" y="1291.8" width="108.4" height="36.5" fill="#ffffff"/>
+<text x="815.0" y="1306.4" font-size="13" text-anchor="middle" fill="#1e1e1e">Downloads PDFs</text>
+<text x="815.0" y="1322.7" font-size="13" text-anchor="middle" fill="#1e1e1e">[HTTPS]</text>
+</svg>
