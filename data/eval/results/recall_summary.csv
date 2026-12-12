@@ -1,0 +1,10 @@
+run,strategy,mode,recall_at_5,n_questions
+baseline,fixed,keyword,0.833,18
+baseline,fixed,vector,0.889,18
+baseline,fixed,hybrid,0.944,18
+baseline,recursive,keyword,0.889,18
+baseline,recursive,vector,1.0,18
+baseline,recursive,hybrid,0.944,18
+baseline,heading,keyword,0.833,18
+baseline,heading,vector,1.0,18
+baseline,heading,hybrid,0.889,18
