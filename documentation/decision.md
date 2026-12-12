@@ -40,3 +40,21 @@
 - **Decision:** `scripts/report.py` computes recall@1, recall@5 and MRR from saved runs and compares runs side by side.
 - **Why:** baseline-v2 reached 97–100% recall@5, so it could no longer separate the chunking strategies. recall@1 and MRR also reward ranking the correct chunk higher, which matters because the model reads chunks in order.
 - **Design:** search.py runs experiments (calls Azure); report.py only reads saved CSVs, so analysis costs nothing and can be repeated.
+
+
+## 9. Keep query rewriting off
+- **Decision:** `--rewrite` stays off by default in search.py and answer.py.
+- **Why:** rewrite-v2 fixed vocabulary-gap questions (e.g. "ChatGPT" vs the policy's "Chat-GPT") but lowered rank-1 accuracy (recall@1) from 90% to 59% overall.
+
+**End-to-end check (13 Dec 2026, gpt-4.1-mini as judge, 29 in-scope + 4 out-of-scope questions):**
+
+| | No rewrite | Rewrite-v2 |
+|---|---|---|
+| Answered (in scope) | 27/29 | 29/29 |
+| Fully correct | 21/29 | 20/29 |
+| Wrong | 0 | 1 |
+| Out of scope refused | 3/4 | 4/4 |
+
+Rewriting removed 2 false refusals but added 1 wrong answer and 2 weaker answers. Net about one question, within noise for this sample and judge. Decision unchanged: off. A wrong answer is worse than a refusal for policy questions.
+
+Side finding: with rewriting on, Azure's content filter blocked the prompt-injection test (q020), because the rewrite call sends the question alone. `answer()` now turns content-filter blocks into refusals instead of crashing.
