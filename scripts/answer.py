@@ -7,8 +7,7 @@ Run from the project root:
       --debug also prints the 5 retrieved chunks and the model's raw JSON reply,
       to see whether a bad answer came from search or from the model
   uv run scripts/answer.py "Can I use ChatGPT at work?" --rewrite
-      rewrites the question into policy language before searching, to compare
-      with the question as typed (the default)
+      rewrites the question into policy language before searching (off by default, decision 9)
 
 Steps:
   0. Only with --rewrite: rewrite the question into policy language (searching only; the model still sees the original)
@@ -21,6 +20,8 @@ import argparse
 import json
 import os
 import re
+
+import openai
 
 from search import rewrite_query, search   # same retrieval code the evaluation measured
 
@@ -56,7 +57,21 @@ def pages(chunk: dict) -> str:
 
 
 def answer(question: str, rewrite: bool = False) -> dict:
-    """Return {"answered", "answer", "citations", "chunks", "raw", "query"} for one question."""
+    """Return {"answered", "answer", "citations", "chunks", "raw", "query"} for one question.
+
+    If Azure's content filter blocks the question (for example a prompt injection),
+    return a refusal instead of crashing.
+    """
+    try:
+        return _answer(question, rewrite)
+    except openai.BadRequestError as error:
+        if "content_filter" not in str(error) and "content management policy" not in str(error):
+            raise   # a different error: let it show
+        return {"answered": False, "answer": REFUSAL, "citations": [], "chunks": [],
+                "raw": {"blocked_by": "Azure content filter"}, "query": question}
+
+
+def _answer(question: str, rewrite: bool) -> dict:
     from search import openai_client   # imported here so tests can replace it
 
     query = rewrite_query(question) if rewrite else question   # used for searching only
@@ -70,7 +85,6 @@ def answer(question: str, rewrite: bool = False) -> dict:
             {"role": "user", "content": f"Sources:\n\n{format_sources(chunks)}\n\nQuestion: {question}"},
         ],
     )
-
     reply = json.loads(response.choices[0].message.content or "{}")   # no text -> empty reply -> refusal
 
     # Keep only source numbers that really exist (1 to 5), in order, without repeats
