@@ -85,11 +85,28 @@ def search(question: str, strategy: str, mode: str = "hybrid",
     return [dict(r) for r in results]
 
 
+# def is_hit(chunk: dict, question: dict) -> bool:
+#     """True if the chunk is from the right document and covers one of the right pages."""
+#     if chunk["doc_id"] != question["doc_id"]:
+#         return False
+#     return any(chunk["page_start"] <= p <= chunk["page_end"] for p in question["pages"])
+
+
+
 def is_hit(chunk: dict, question: dict) -> bool:
-    """True if the chunk is from the right document and covers one of the right pages."""
-    if chunk["doc_id"] != question["doc_id"]:
-        return False
-    return any(chunk["page_start"] <= p <= chunk["page_end"] for p in question["pages"])
+    """True if the chunk covers any accepted answer location.
+
+    The main location is doc_id + pages. Optional "also_in" lists other
+    documents and pages that state the same answer.
+    """
+    locations = [{"doc_id": question["doc_id"], "pages": question["pages"]}]
+    locations += question.get("also_in", [])
+    for loc in locations:
+        if chunk["doc_id"] == loc["doc_id"] and any(
+            chunk["page_start"] <= p <= chunk["page_end"] for p in loc["pages"]
+        ):
+            return True
+    return False
 
 
 def first_hit_rank(chunks: list[dict], question: dict) -> int | None:
