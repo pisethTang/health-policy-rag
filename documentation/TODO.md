@@ -72,3 +72,21 @@ Checks on inputs and outputs:
 - [ ] Docker
 - [ ] GitHub Actions across dev, test and prod environments
 - [ ] Azure Key Vault for secrets
+
+
+
+- [ ] Silver question set (~170 questions) to narrow confidence intervals
+  - `scripts/generate_questions.py`: gpt-4.1-mini writes 1 question per page from `pages.jsonl` (pages, not chunks, so no strategy gets an advantage)
+  - Prompt asks for staff-style wording (no copying policy phrasing) and questions that need a specific detail (number, condition, exception), to avoid the ceiling effect
+  - Model returns the exact supporting sentence; script drops the question if that sentence is not on the cited page
+  - Human spot-check of 20 random questions
+  - Add `--questions` option to `search.py`; report gold and silver separately
+
+  ## Parked (after 13 Dec deadline)
+- [ ] Synonym map experiment (chatgpt / chat-gpt / chat gpt), compare with baseline-v2
+- [ ] Silver question set (~170, auto-checked, 20 spot-checked), reported separately from gold
+- [ ] Semantic reranking experiment
+- [ ] OCR for image-only pages
+
+
+- [ ] End-to-end answer eval (LLM-as-judge) to decide whether rewrite-v2 helps answer quality (decision 9)
