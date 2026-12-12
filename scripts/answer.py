@@ -6,11 +6,12 @@ Run from the project root:
   uv run scripts/answer.py "Can I use ChatGPT at work?" --debug
       --debug also prints the 5 retrieved chunks and the model's raw JSON reply,
       to see whether a bad answer came from search or from the model
-  uv run scripts/answer.py "Can I use ChatGPT at work?" --no-rewrite
-      searches with the question exactly as typed, to compare with the rewrite
+  uv run scripts/answer.py "Can I use ChatGPT at work?" --rewrite
+      rewrites the question into policy language before searching, to compare
+      with the question as typed (the default)
 
 Steps:
-  0. Rewrite the question into policy language (searching only; the model still sees the original)
+  0. Only with --rewrite: rewrite the question into policy language (searching only; the model still sees the original)
   1. Retrieve the top 5 heading-aware chunks with vector search (best setup in baseline-v2)
   2. Send them, numbered [1] to [5], with the question to the chat model
   3. The model returns JSON: the answer, whether the sources covered it, and which sources it used
@@ -97,7 +98,7 @@ def main() -> None:
     parser.add_argument("question")
     parser.add_argument("--debug", action="store_true")
     parser.add_argument("--rewrite", action="store_true",
-                        help="search with the question as typed, to compare")
+                        help="rewrite the question into policy language before searching")
     args = parser.parse_args()
 
     result = answer(args.question, rewrite=args.rewrite)
