@@ -34,3 +34,9 @@
   Scaling by 3 gives an estimated ~17.7 MB (71%) for 1536 dims.
 - **Why 512:** Leaves room for re-indexing experiments and more documents.
 - **Trade-off:** A small loss in retrieval accuracy. Could be tested later by re-indexing at 1536 and comparing recall@5.
+
+
+## 8. Report recall@1 and MRR alongside recall@5
+- **Decision:** `scripts/report.py` computes recall@1, recall@5 and MRR from saved runs and compares runs side by side.
+- **Why:** baseline-v2 reached 97–100% recall@5, so it could no longer separate the chunking strategies. recall@1 and MRR also reward ranking the correct chunk higher, which matters because the model reads chunks in order.
+- **Design:** search.py runs experiments (calls Azure); report.py only reads saved CSVs, so analysis costs nothing and can be repeated.
