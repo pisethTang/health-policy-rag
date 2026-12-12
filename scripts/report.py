@@ -12,15 +12,13 @@ Usage (from the project root):
   uv run scripts/report.py baseline-v2
   uv run scripts/report.py baseline-v2 synonyms rerank
 
-
-Why we wrote it
-Problem 1: recall@5 has hit its ceiling. baseline-v2 scored 97–100% for most setups, so it can no longer tell the chunking strategies apart (Ctrl+F "ceiling effect"). Two strategies can both find the answer in the top 5, but one may put it at rank 1 and the other at rank 4. The model reads chunks in order, so rank 1 is better. recall@5 scores those two cases the same.
-
-Problem 2: every change needs a before/after comparison. You're about to test synonyms, reranking and OCR. Each run saves its own CSV, but reading three CSVs by eye isn't a comparison.
-
-Problem 3: analysis shouldn't re-run the searches. search.py calls Azure 9 times per question, which takes time and costs money. Once a run is saved, analysing it should be free and instant.
-
-So the design splits the work:
+Why (decision 8 in documentation/decision.md):
+  - recall@5 reached 97-100% in baseline-v2, so it no longer separates the
+    chunking strategies. recall@1 and MRR also reward putting the right chunk
+    first, which matters because the model reads chunks in order.
+  - Each experiment (synonyms, reranking, OCR) needs runs compared side by side.
+  - search.py runs the searches (Azure calls, which cost time and money).
+    report.py only reads the saved CSVs, so analysis is free and repeatable.
 """
 import csv
 import sys
