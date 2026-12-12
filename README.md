@@ -3,6 +3,31 @@
 > **Unofficial project.** Not affiliated with or endorsed by SA Health or the Government of South Australia.
 
 
+![Answer with its source passage open](documentation/imgs/screenshot.png)
+
+## How to run
+
+Needs an Azure OpenAI resource with `text-embedding-3-small` and `gpt-4.1-mini` deployed, and an Azure AI Search service.
+
+```bash
+cp .env.example .env              # then fill in your endpoints and keys
+uv sync                           # install dependencies from uv.lock
+uv run scripts/download.py        # 14 PDFs from sahealth.sa.gov.au
+uv run scripts/extract.py         # PDF text → data/processed/pages.jsonl
+uv run scripts/chunk.py           # 3 chunking strategies
+uv run scripts/index.py           # embed and upload to Azure AI Search
+uv run streamlit run app.py       # open http://localhost:8501
+```
+
+Command line: `uv run scripts/answer.py "your question" --debug`
+
+## Known limitations
+
+- **Vocabulary gap.** Questions that don't use the policies' wording can miss. "Can staff use ChatGPT to summarise public documents?" retrieves no AI Policy chunk, because the policy writes "Chat-GPT" once, inside an appendix list. Query rewriting fixed this case but lowered rank-1 accuracy from 90% to 59% overall, so it is off ([decision 9](documentation/decision.md)).
+- **Images are not read.** Text inside images and diagrams (for example the high-risk medicines list) is not extracted.
+- **Overdue policies are not flagged yet.** Several source policies are past their review date.
+- **Small test set.** 29 questions, many in the policies' own wording, which likely overstates retrieval quality.
+
 
 ## What it is
 
