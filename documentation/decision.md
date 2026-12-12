@@ -25,3 +25,12 @@
 - **Decision:** Models are deployed as Global Standard (pay per use).
 - **Why:** Highest rate limits and available on the free trial.
 - **Trade-off:** Requests may be processed outside Australia. Acceptable here because all documents are public. A real deployment with patient data would need an Australia-only (data zone or regional) deployment.
+
+
+
+## 7. Embed at 512 dimensions instead of 1536
+- **Decision:** `text-embedding-3-small` is called with `dimensions=512`.
+- **Measured:** 512 dims uses 5.89 MB of the Free tier's 25 MB vector quota (23.6%).
+  Scaling by 3 gives an estimated ~17.7 MB (71%) for 1536 dims.
+- **Why 512:** Leaves room for re-indexing experiments and more documents.
+- **Trade-off:** A small loss in retrieval accuracy. Could be tested later by re-indexing at 1536 and comparing recall@5.
