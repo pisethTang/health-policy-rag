@@ -60,6 +60,33 @@ def embed(text: str) -> list[float]:
     return response.data[0].embedding
 
 
+
+REWRITE_PROMPT = """List the search terms a South Australian health policy document would use for this question.
+- Reply with 3 to 8 specific terms or short phrases, separated by commas.
+- Use the formal name for each thing asked about. A brand name becomes its category plus the brand,
+  for example "Zoom" becomes "video conferencing software, Zoom".
+- Do NOT include words that appear in every policy: SA Health, South Australia, health, policy,
+  staff, department, guideline, directive.
+- Do not answer the question."""
+
+def rewrite_query(question: str) -> str:
+    """Return the question followed by a policy-language version of it, for searching.
+
+    Keeping the user's own words and adding the rewrite means search still sees the
+    original question if the rewrite drifts.
+    """
+    response = openai_client.chat.completions.create(
+        model=os.environ["AZURE_OPENAI_CHAT_DEPLOYMENT"],
+        temperature=0,
+        messages=[{"role": "system", "content": REWRITE_PROMPT},
+                  {"role": "user", "content": question}],
+    )
+    rewrite = response.choices[0].message.content
+    if not rewrite:
+        return question 
+    
+    return f"{question}\n{rewrite.strip()}"
+
 def search(question: str, strategy: str, mode: str = "hybrid",
            vector: list[float] | None = None) -> list[dict]:
     """Return the top 5 chunks for a question, from one strategy's chunks only.
@@ -133,7 +160,7 @@ def show(question: str) -> None:
 # ---------------------------------------------------------------------------
 # Mode 2: evaluate recall@5 on every question with a known answer location
 # ---------------------------------------------------------------------------
-def evaluate(run_name: str) -> None:
+def evaluate(run_name: str, rewrite: bool = False) -> None:
     with QUESTIONS_FILE.open(encoding="utf-8") as f:
         all_questions = [json.loads(line) for line in f]
     questions = [q for q in all_questions if q["doc_id"]]
@@ -145,10 +172,11 @@ def evaluate(run_name: str) -> None:
 
     rows = []
     for q in questions:
-        vector = embed(q["question"])            # embed once, reuse for all 6 vector searches
+        query = rewrite_query(q["question"]) if rewrite else q["question"]
+        vector = embed(query)            # embed once, reuse for all 6 vector searches
         for strategy in STRATEGIES:
             for mode in MODES:
-                chunks = search(q["question"], strategy, mode, vector=vector)
+                chunks = search(query, strategy, mode, vector=vector)
                 rank = first_hit_rank(chunks, q)
                 rows.append({"question_id": q["id"], "type": q["type"], "strategy": strategy,
                              "mode": mode, "hit": int(rank is not None), "rank": rank or ""})
@@ -195,9 +223,10 @@ def main() -> None:
     parser.add_argument("question", nargs="?", help="a question to search for")
     parser.add_argument("--eval", action="store_true", help="measure recall@5")
     parser.add_argument("--run", default="baseline", help="name for this evaluation run (used in result file names)")
+    parser.add_argument("--rewrite", action="store_true", help="rewrite each question into policy language before searching")
     args = parser.parse_args()
     if args.eval:
-        evaluate(args.run)
+        evaluate(args.run, args.rewrite)
     elif args.question:
         show(args.question)
     else:
