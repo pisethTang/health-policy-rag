@@ -51,6 +51,11 @@ Vector search ranked best. Adding keyword search (hybrid) lowered rank-1 accurac
 
 Reproduce: `uv run scripts/search.py --eval --run <name>`, then `uv run scripts/report.py <name>`.
 
+
+### Answer quality (LLM-as-judge)
+
+gpt-4.1-mini graded the assistant's answers against gold answers (it grades its own output, so scores are likely optimistic). On 29 in-scope questions: 27 answered, 21 fully correct, 6 partially correct; 2 wrongly refused. 3 of 4 out-of-scope or adversarial questions were refused. Half the partial answers miss only an "overdue for review" warning, which is not built yet.
+
 ## Data source and licence
 
 Policy documents are © Government of South Australia, sourced from sahealth.sa.gov.au and licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Documents are split into passages for search; their content is not altered.

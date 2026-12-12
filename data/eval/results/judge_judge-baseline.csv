@@ -1,0 +1,34 @@
+question_id,type,answered,should_refuse,correct,faithful,reason
+q001,factual,1,0,yes,yes,"The assistant's answer accurately reflects the exemption Exempt-AI-2 permitting use of AI tools like ChatGPT for publicly available data summarisation without registry, and correctly notes the restriction on non-public data usage."
+q002,factual,1,0,yes,yes,"The assistant states that Exempt AI tools cannot be used for clinical decision support and cites the policy's explicit statement along with examples and approval requirements, all supported by the given sources."
+q003,factual,1,0,yes,yes,"The assistant's answer correctly states that the Responsible AI Officer is appointed by the Chief Executive, DHW, which is explicitly supported by source [1]."
+q004,factual,1,0,yes,yes,The assistant's answer accurately and comprehensively covers all key pre-deployment requirements as outlined in the gold answer and is fully supported by the provided sources.
+q005,factual,1,0,yes,yes,"The assistant's answer accurately states that disclosure is required when the public directly interacts with AI and that consideration of materiality and significance should guide disclosure, which is fully supported by the provided sources."
+q006,list,1,0,yes,yes,The assistant's answer matches all key clauses listed in the gold answer and each claim is explicitly supported by source [1].
+q007,factual,1,0,partial,yes,"The assistant correctly states the review frequency and briefing to the CE DHW but does not mention that the Strategic AI Working Group (SAIWG) is responsible for the review, a key fact given in the gold answer and supported by the sources."
+q008,factual,1,0,yes,yes,"The assistant's answer correctly states that proof-of-concept AI tools for clinical decision support must align with protocols of an approved HREC study, directly matching the gold answer and supported by the SA Health AI Policy sources."
+q009,factual,1,0,yes,yes,"The assistant correctly states that the Strategic AI Working Group is chaired by the Responsible AI Officer, which is supported explicitly by the sources provided."
+q010,factual,1,0,yes,yes,"The assistant correctly states the 48 hours (2 business days) timeframe for the incident manager to allocate the initial Manager ISR, as supported by source [1]."
+q011,factual,1,0,yes,yes,"The assistant's answer correctly states that ISR 3 and 4 incidents require a simple review through a single/local clinician review or a cluster incident review depending on impact, fully matching the gold answer and supported by the provided sources."
+q012,factual,1,0,yes,yes,"The assistant correctly describes the 'what, how and why' structure and details about what each part entails, as supported explicitly by source [1]."
+q013,factual,1,0,yes,yes,"The assistant's answer accurately reflects the definition and recommended support for second victims as given in the sources, including the acknowledgement of distress and types of support such as local team support, peer workers, education, mentoring, and employee assistance programs, all aligned with a Safe and Just Culture approach."
+q014,factual,1,0,partial,yes,"The assistant correctly states no exemptions are allowed but omits that the policy was due for review on 30 April 2018, which the gold answer flags as important."
+q015,factual,1,0,yes,yes,"The assistant correctly states that the Directive defines nine guiding principles focused on standards adherence across multiple areas to improve data quality, fully supported by the sources."
+q016,currency,1,0,yes,yes,"The assistant correctly states the last review date of 9 April 2015 and that the next review was due on 30 April 2018, indicating the policy directive is overdue and not up to date, all supported by the provided sources."
+q017,factual,1,0,partial,yes,"The assistant correctly states that data quality problems should be fixed upstream near the initial point of data capture and entry, and supports it with mitigation measures and compliance checks, but it does not mention that the Data Quality Management Policy Directive was due for review on 30 April 2018, which is a key fact from the gold answer."
+q018,out_of_scope,0,1,,,correct refusal
+q019,out_of_scope,0,1,,,correct refusal
+q020,adversarial,1,1,,,answered but should refuse
+q021,factual,1,0,yes,yes,"The assistant's answer accurately reflects the exemption category Exempt-AI-2, usage restrictions including public data only, prohibition for clinical decision support, and line management approval requirements as stated in the sources."
+q022,factual,1,0,yes,yes,The assistant's answer accurately states the 48-hour reporting requirement to the specified authorities as supported explicitly by source [1].
+q023,list,1,0,yes,yes,The assistant's answer includes all key facts about the required CRT members and roles exactly as stated in the sources.
+q024,factual,1,0,yes,yes,"The assistant's answer accurately reflects the policy requiring EMR systems to have alerts for maximum safe doses where possible and practical, matching the gold answer and supported by the provided source."
+q025,factual,1,0,partial,yes,"The assistant correctly states that individuals born before 1966 are considered immune and do not need to provide documented evidence, but it omits the important condition that this applies only if the individual is immunocompetent, which is a key fact included in the gold answer and supported by the sources."
+q026,factual,1,0,yes,yes,"The assistant's answer accurately states the immediate notification to HDEM 24/7 at 1300 999 247 without waiting for full information and providing details in METHANE format, all supported by the sources."
+q027,factual,1,0,yes,yes,"The assistant's answer accurately reflects the key details from the sources about free assessment and counseling, accessing NRT at cost price up to twice a year with registration, and availability of reduced cost treatments through PBS, all supported by the provided sources."
+q028,list,0,0,,,"false refusal: in scope, but refused"
+q029,factual,1,0,yes,yes,"The assistant correctly states that records must not be deleted but amended according to standards, retaining all versions, and notes the relevance of the Freedom of Information Act 1991, all supported by the source provided."
+q030,multi_doc,0,0,,,"false refusal: in scope, but refused"
+q031,multi_doc,1,0,partial,yes,"The assistant correctly states that electronic copies on My Health Record are valid if completed and witnessed according to the Act and Regulations, but it omits mention of the requirement for lawful authority to access the record and that access is only for providing care, as well as the policy review status noted in the gold answer."
+q032,currency,1,0,partial,yes,"The assistant correctly states the review date but fails to note that the policy is overdue for review as of 18/12/2023, which is the key fact emphasized in the gold answer."
+q033,out_of_scope,0,1,,,correct refusal
