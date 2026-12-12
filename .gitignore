@@ -9,4 +9,3 @@ __pycache__/
 # Downloaded documents (re-created by the download script)
 data/raw/
 data/processed/
-data/
